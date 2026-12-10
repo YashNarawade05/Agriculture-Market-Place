@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}AgroConnect{% endblock %}</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body{background:#f5f8f2;color:#203126}.navbar{background:#173d2a}.navbar-brand{font-weight:800;letter-spacing:.3px}.hero{background:linear-gradient(120deg,#173d2a,#36764a);color:white;border-radius:22px;padding:42px}.equipment-card{border:0;border-radius:16px;box-shadow:0 5px 20px #183d2a12;height:100%}.equipment-icon{height:130px;border-radius:12px;background:#e7f2e8;display:flex;align-items:center;justify-content:center;font-size:52px}.btn-success{background:#267544;border-color:#267544}.muted{color:#6b7c70}.card-title{font-weight:750}.form-card{max-width:700px;margin:auto;background:white;border-radius:18px;padding:28px;box-shadow:0 5px 20px #183d2a12}
+</style></head><body>
+<nav class="navbar navbar-expand-lg navbar-dark"><div class="container">
+<a class="navbar-brand" href="{% url 'index' %}">🌱 AgroConnect</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="nav"><div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+<a class="nav-link" href="{% url 'index' %}">Equipment</a>
+{% if user.is_authenticated %}
+<a class="nav-link" href="{% url 'add_equipment' %}">List Equipment</a><a class="nav-link" href="{% url 'my_listings' %}">My Listings</a><a class="nav-link" href="{% url 'my_requests' %}">My Requests</a><a class="nav-link" href="{% url 'owner_requests' %}">Owner Requests</a>
+<form method="post" action="{% url 'logout' %}" class="d-inline">{% csrf_token %}<button class="btn btn-outline-light btn-sm">Logout ({{ user.username }})</button></form>
+{% else %}<a class="nav-link" href="{% url 'login' %}">Login</a><a class="btn btn-light btn-sm" href="{% url 'register' %}">Create Account</a>{% endif %}
+</div></div></div></nav>
+<main class="container py-4">
+{% if messages %}{% for message in messages %}<div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show">{{ message }}<button class="btn-close" data-bs-dismiss="alert"></button></div>{% endfor %}{% endif %}
+{% block content %}{% endblock %}
+</main><footer class="text-center py-4 muted">AgroConnect · Buy, sell and rent agricultural equipment</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script></body></html>
